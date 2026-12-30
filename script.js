@@ -64,7 +64,7 @@ window.addEventListener("load", () => {
         let bgActive = false;
         let bgPausedBySong = false;
         let bgAudioEl = null;
-        let bgAudioReady = false;
+        let bgAudioFailed = false;
         let bgFadeTimer = null;
         let synthMaster = null;
         let pianoTimer = null;
@@ -128,15 +128,15 @@ window.addEventListener("load", () => {
             bgAudioEl.pause();
             bgAudioEl.src = '';
           }
-          bgAudioReady = false;
+          bgAudioFailed = false;
           if (!src) return;
-          const el = new Audio(src);
+          const el = new Audio();
           el.loop = true;
-          el.preload = 'metadata';
-          el.playsInline = true;
+          el.preload = 'auto';
+          el.setAttribute('playsinline', '');
           el.volume = 0;
-          el.addEventListener('canplay', () => { bgAudioReady = true; });
-          el.addEventListener('error', () => { bgAudioReady = false; });
+          el.addEventListener('error', () => { bgAudioFailed = true; });
+          el.src = src;
           bgAudioEl = el;
         }
 
@@ -229,11 +229,19 @@ window.addEventListener("load", () => {
           if (isMuted) { updateAudioIcon(); return; }
           ensureContext();
           const vol = CONFIG.bgMusicVolume || 0.45;
-          if (bgAudioEl && bgAudioReady) {
+          if (bgAudioEl && !bgAudioFailed) {
             stopProcedural(0.3);
-            bgAudioEl.play()
-              .then(() => fadeAudioEl(bgAudioEl, vol, fadeSec * 1000))
-              .catch(() => startProcedural(fadeSec));
+            const playPromise = bgAudioEl.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              playPromise
+                .then(() => fadeAudioEl(bgAudioEl, vol, fadeSec * 1000))
+                .catch((err) => {
+                  if (err && err.name === 'AbortError') return;
+                  startProcedural(fadeSec);
+                });
+            } else {
+              fadeAudioEl(bgAudioEl, vol, fadeSec * 1000);
+            }
           } else {
             startProcedural(fadeSec);
           }
@@ -259,7 +267,7 @@ window.addEventListener("load", () => {
         function setBgVolume(v) {
           CONFIG.bgMusicVolume = v;
           if (isMuted || bgPausedBySong || !bgActive) return;
-          if (bgAudioEl && bgAudioReady && !bgAudioEl.paused) bgAudioEl.volume = v;
+          if (bgAudioEl && !bgAudioFailed && !bgAudioEl.paused) bgAudioEl.volume = v;
           if (synthMaster && ctx) {
             synthMaster.gain.setTargetAtTime(Math.min(0.18, v * 0.22), ctx.currentTime, 0.15);
           }
@@ -1048,7 +1056,8 @@ window.addEventListener("load", () => {
         const CIRCUMFERENCE = 2 * Math.PI * 112;
         let isPlaying = false;
         let audioEl = null;
-        let audioReady = false;
+        let currentAudioSrc = '';
+        let audioFailed = false;
         let analyser = null;
         let freqData = null;
 
@@ -1065,36 +1074,47 @@ window.addEventListener("load", () => {
           return `${m}:${String(s).padStart(2, '0')}`;
         }
 
+        function canSafelyUseAnalyser(src) {
+          const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+          if (isIOS || window.location.protocol === 'file:') return false;
+          if (src.startsWith('blob:')) return true;
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            try {
+              const resolved = new URL(src, window.location.href);
+              return resolved.origin === window.location.origin;
+            } catch (e) {
+              return false;
+            }
+          }
+          return false;
+        }
+
         function loadAudioSource(src) {
           if (audioEl) { audioEl.pause(); audioEl.src = ''; }
-          audioReady = false;
+          currentAudioSrc = src || '';
+          audioFailed = false;
           analyser = null;
           freqData = null;
           if (!src) return;
 
-          const el = new Audio(src);
-          el.preload = 'metadata';
-          el.playsInline = true;
-          if (src.startsWith('http') && location.protocol.startsWith('http')) {
-            el.crossOrigin = 'anonymous';
-          }
-          el.addEventListener('canplay', () => {
-            audioReady = true;
+          // Never set crossOrigin='anonymous' on relative/local audio (breaks file:// playback)
+          const el = new Audio();
+          el.preload = 'auto';
+          el.setAttribute('playsinline', '');
+          el.addEventListener('loadedmetadata', () => {
+            if (isFinite(el.duration)) durTimeEl.textContent = formatTime(el.duration);
             statusNote.classList.add('hidden');
           });
-          el.addEventListener('loadedmetadata', () => {
-            durTimeEl.textContent = formatTime(el.duration);
-          });
           el.addEventListener('error', () => {
-            audioReady = false;
+            audioFailed = true;
           });
           el.addEventListener('ended', () => setPlaying(false));
+          el.src = src;
           audioEl = el;
         }
 
         function connectAnalyser() {
-          const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-          if (isIOS || !audioEl || analyser) return;
+          if (!audioEl || analyser || !canSafelyUseAnalyser(currentAudioSrc)) return;
           try {
             const ctx = SoundEngine.context;
             if (ctx) {
@@ -1106,6 +1126,23 @@ window.addEventListener("load", () => {
               freqData = new Uint8Array(analyser.frequencyBinCount);
             }
           } catch (e) { analyser = null; }
+        }
+
+        function startFallbackMelody() {
+          if (window.__STUDIO_ACTIVE) {
+            statusNote.textContent = "تأكد إن ملف الأغنية موجود باسم assets/beit-kebeer.mp3 أو ارفعه من (تعديل ← الأغنية وواتساب) ✨";
+            statusNote.classList.remove('hidden');
+          }
+          if (fallbackTimer) clearInterval(fallbackTimer);
+          fallbackTimer = setInterval(() => {
+            if (!isPlaying) return;
+            const note = MELODY[melodyIdx % MELODY.length];
+            SoundEngine.playTone(note, 0.9, 'sine', 0.055);
+            SoundEngine.playTone(note * 0.5, 1.1, 'triangle', 0.024);
+            fallbackPulse = 1;
+            melodyIdx++;
+            fallbackElapsed = (fallbackElapsed + 0.65) % FALLBACK_DURATION;
+          }, 650);
         }
 
         function setPlaying(playing) {
@@ -1120,24 +1157,23 @@ window.addEventListener("load", () => {
             haptic(14);
             SoundEngine.ensureContext();
             SoundEngine.fadeOutBg(0.85, true);
-            if (audioEl && audioReady) {
+            if (audioEl && !audioFailed) {
               connectAnalyser();
               audioEl.muted = SoundEngine.isMuted;
-              audioEl.play().catch(() => {});
-            } else {
-              if (window.__STUDIO_ACTIVE) {
-                statusNote.textContent = "تقدر ترفع ملف الأغنية MP3 من زرار (تعديل ← الأغنية وواتساب) عشان تشتغل هنا وتنزل معاك في الـ ZIP ✨";
-                statusNote.classList.remove('hidden');
+              const playPromise = audioEl.play();
+              if (playPromise && typeof playPromise.then === 'function') {
+                playPromise
+                  .then(() => {
+                    statusNote.classList.add('hidden');
+                  })
+                  .catch((err) => {
+                    if (err && err.name === 'AbortError') return;
+                    audioFailed = true;
+                    if (isPlaying) startFallbackMelody();
+                  });
               }
-              fallbackTimer = setInterval(() => {
-                if (!isPlaying) return;
-                const note = MELODY[melodyIdx % MELODY.length];
-                SoundEngine.playTone(note, 0.9, 'sine', 0.055);
-                SoundEngine.playTone(note * 0.5, 1.1, 'triangle', 0.024);
-                fallbackPulse = 1;
-                melodyIdx++;
-                fallbackElapsed = (fallbackElapsed + 0.65) % FALLBACK_DURATION;
-              }, 650);
+            } else {
+              startFallbackMelody();
             }
           } else {
             if (audioEl) audioEl.pause();
@@ -1152,7 +1188,7 @@ window.addEventListener("load", () => {
         playBtn.addEventListener('click', () => setPlaying(!isPlaying));
         seekEl.addEventListener('input', () => {
           const pct = parseFloat(seekEl.value) / 100;
-          if (audioEl && audioReady && isFinite(audioEl.duration)) {
+          if (audioEl && !audioFailed && isFinite(audioEl.duration)) {
             audioEl.currentTime = pct * audioEl.duration;
           } else {
             fallbackElapsed = pct * FALLBACK_DURATION;
@@ -1185,8 +1221,9 @@ window.addEventListener("load", () => {
               if (isPlaying) {
                 if (analyser && freqData) amp = (freqData[i % freqData.length] || 0) / 255;
                 else {
-                  const wave = Math.sin(Date.now() * 0.005 + i * 0.45) * 0.5 + 0.5;
-                  amp = 0.16 + wave * 0.34 + fallbackPulse * 0.36;
+                  const t = Date.now() * 0.0045;
+                  const wave = (Math.sin(t + i * 0.42) * 0.5 + 0.5) * 0.65 + (Math.cos(t * 1.7 - i * 0.28) * 0.5 + 0.5) * 0.35;
+                  amp = 0.16 + wave * 0.44 + fallbackPulse * 0.28;
                 }
               }
               const len = 4 + amp * 22;
@@ -1201,7 +1238,7 @@ window.addEventListener("load", () => {
           }
 
           let pct = 0;
-          if (audioEl && audioReady && isFinite(audioEl.duration) && audioEl.duration > 0) {
+          if (audioEl && !audioFailed && isFinite(audioEl.duration) && audioEl.duration > 0) {
             pct = audioEl.currentTime / audioEl.duration;
             curTimeEl.textContent = formatTime(audioEl.currentTime);
           } else {
@@ -1265,8 +1302,13 @@ window.addEventListener("load", () => {
       // Expose hook for Studio Controller
       window.__APP_API = {
         updateConfig(newCfg) {
+          const prevSongUrl = CONFIG.songUrl;
           CONFIG = Object.assign({}, CONFIG, newCfg);
           applyConfigToDOM();
+          if (CONFIG.songUrl !== prevSongUrl) {
+            MoonPlayer.setPlaying(false);
+            MoonPlayer.loadAudioSource(CONFIG.songUrl);
+          }
         },
         showScreen,
         simulateCountdown(seconds) {
