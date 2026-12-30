@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>في حاجة مستنياكي بين النجوم ✨ | 2027</title>
+  <meta property="og:title" content="في حاجة مستنياكي بين النجوم" />
+  <meta property="og:description" content="رسالة السنة الجديدة وصلتلك ✨" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#040409" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@400;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="selection:bg-amber-300/20 selection:text-amber-100">
+  <!-- Full-Screen Multi-Layer Cosmic Space Canvas -->
+    <canvas id="cosmic-canvas" width="1920" height="977"></canvas>
+    <!-- Full-Screen Physics Fireworks Overlay Canvas -->
+    <canvas id="fireworks-canvas" width="1920" height="977"></canvas>
+
+    <!-- Floating Top-Left Liquid Glass Audio Toggle -->
+    <button id="audio-toggle-btn" aria-label="تشغيل أو كتم الصوت" title="موسيقى الخلفية" class="fixed top-4 left-4 z-50 w-11 h-11 rounded-full liquid-glass flex items-center justify-center text-amber-200 hover:text-amber-100 hover:border-amber-200/50 transition-all duration-300 cursor-pointer" style="top: calc(1rem + env(safe-area-inset-top)); left: calc(1rem + env(safe-area-inset-left));">
+      <svg id="icon-sound-on" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+        <rect class="soundwave-bar" x="3.5" y="9" width="2.4" height="10" rx="1.2"></rect>
+        <rect class="soundwave-bar" x="8.5" y="5" width="2.4" height="14" rx="1.2"></rect>
+        <rect class="soundwave-bar" x="13.5" y="7" width="2.4" height="12" rx="1.2"></rect>
+        <rect class="soundwave-bar" x="18.5" y="10" width="2.4" height="9" rx="1.2"></rect>
+      </svg>
+      <svg id="icon-sound-off" class="w-5 h-5 hidden opacity-70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"></path>
+      </svg>
+    </button>
+
+    <!-- SCREEN 1: COUNTDOWN LOCK -->
+    <section id="countdown-screen" class="hidden fixed inset-0 z-40 flex flex-col items-center justify-center px-5 py-10 text-center">
+      <div class="relative max-w-md w-full liquid-glass rounded-[2.2rem] p-8 sm:p-10 overflow-hidden">
+        <div class="pointer-events-none absolute -inset-12 flex items-center justify-center opacity-25">
+          <div class="w-80 h-80 rounded-full border border-amber-200/30 orbit-slow relative">
+            <span class="absolute -top-1 left-1/2 w-2 h-2 rounded-full bg-amber-100 shadow-[0_0_12px_#f3d58d]"></span>
+          </div>
+        </div>
+
+        <div class="relative z-10">
+          <div id="cd-date-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full liquid-glass-pill text-amber-200/90 text-xs font-cinzel tracking-[0.24em] mb-6">01 Jan 2027</div>
+
+          <h1 class="font-ruqaa text-3xl sm:text-4xl font-bold gold-text leading-relaxed mb-2">
+            في حاجة مستنياكي بين النجوم...
+          </h1>
+          <p class="text-amber-100/75 text-sm sm:text-base mb-8">
+            أول ما السنة الجديدة تدخل، الهدية هتتفتحلك لوحدها ✨
+          </p>
+
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5" dir="ltr">
+            <div class="flex flex-col items-center">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl liquid-glass-pill flex items-center justify-center border border-amber-200/35">
+                <span id="cd-days" class="font-cinzel text-xl sm:text-2xl font-semibold text-amber-100">01</span>
+              </div>
+              <span class="text-xs text-amber-200/75 mt-2">أيام</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl liquid-glass-pill flex items-center justify-center border border-amber-200/35">
+                <span id="cd-hours" class="font-cinzel text-xl sm:text-2xl font-semibold text-amber-100">05</span>
+              </div>
+              <span class="text-xs text-amber-200/75 mt-2">ساعات</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl liquid-glass-pill flex items-center justify-center border border-amber-200/35">
+                <span id="cd-mins" class="font-cinzel text-xl sm:text-2xl font-semibold text-amber-100">53</span>
+              </div>
+              <span class="text-xs text-amber-200/75 mt-2">دقائق</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl liquid-glass-pill flex items-center justify-center border border-amber-200/35">
+                <span id="cd-secs" class="font-cinzel text-xl sm:text-2xl font-semibold text-amber-100">55</span>
+              </div>
+              <span class="text-xs text-amber-200/75 mt-2">ثواني</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: CINEMATIC GLASS VAULT PASSCODE -->
+    <section id="passcode-screen" class="hidden fixed inset-0 z-40 flex flex-col items-center justify-center px-5 py-8 text-center">
+      <div id="vault-card" class="max-w-sm w-full liquid-glass rounded-[2.2rem] px-6 py-8 sm:p-9">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full liquid-glass-pill border border-amber-200/35 flex items-center justify-center text-amber-200 shadow-[0_0_26px_rgba(212,175,55,0.22)]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+            <path stroke-linecap="round" d="M8 11V7a4 4 0 118 0v4"></path>
+          </svg>
+        </div>
+
+        <h2 class="font-ruqaa text-3xl font-bold gold-text mb-1.5">اكتبي الرمز</h2>
+        <p id="passcode-hint-display" class="text-amber-100/70 text-sm mb-6">اليوم اللي بدأنا فيه</p>
+
+        <div class="flex items-center justify-center gap-2 mb-2" dir="ltr">
+          <div class="flex items-center gap-2">
+            <span class="code-dot"></span>
+            <span class="code-dot"></span>
+          </div>
+          <span class="text-amber-200/40 text-xs mx-0.5">·</span>
+          <div class="flex items-center gap-2">
+            <span class="code-dot"></span>
+            <span class="code-dot"></span>
+          </div>
+          <span class="text-amber-200/40 text-xs mx-0.5">·</span>
+          <div class="flex items-center gap-2">
+            <span class="code-dot"></span>
+            <span class="code-dot"></span>
+            <span class="code-dot"></span>
+            <span class="code-dot"></span>
+          </div>
+        </div>
+
+        <p id="vault-feedback" class="min-h-[22px] text-xs text-rose-200/95 mb-4 transition-opacity duration-300 opacity-0">
+          الرمز غلط.. جربي تاني يا حبيبتي
+        </p>
+
+        <div class="grid grid-cols-3 gap-3.5 justify-items-center max-w-[244px] mx-auto" dir="ltr">
+          <button class="keypad-btn" data-key="1">1</button>
+          <button class="keypad-btn" data-key="2">2</button>
+          <button class="keypad-btn" data-key="3">3</button>
+          <button class="keypad-btn" data-key="4">4</button>
+          <button class="keypad-btn" data-key="5">5</button>
+          <button class="keypad-btn" data-key="6">6</button>
+          <button class="keypad-btn" data-key="7">7</button>
+          <button class="keypad-btn" data-key="8">8</button>
+          <button class="keypad-btn" data-key="9">9</button>
+          <button class="keypad-btn text-base text-amber-200/75" data-action="clear" aria-label="مسح">C</button>
+          <button class="keypad-btn" data-key="0">0</button>
+          <button class="keypad-btn text-lg text-amber-200/85" data-action="back" aria-label="حذف">⌫</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: MAIN SCROLLABLE EXPERIENCE -->
+    <main id="main-content" class="relative z-10 w-full hidden">
+
+      <!-- 1. HERO SECTION -->
+      <section id="hero-section" class="min-h-[100dvh] flex flex-col items-center justify-center text-center px-5 py-20 relative cursor-pointer">
+        <div class="max-w-xl mx-auto flex flex-col items-center">
+          <div id="hero-date-display" class="px-5 py-1.5 rounded-full liquid-glass-pill border border-amber-200/40 text-amber-200 text-xs sm:text-sm font-cinzel tracking-[0.28em] mb-8 shadow-[0_0_26px_rgba(212,175,55,0.24)]">01 Jan 2027</div>
+
+          <h1 id="hero-title-display" class="font-ruqaa text-4xl sm:text-6xl font-bold gold-text leading-snug mb-5">كل سنة واحنا سوا يا كريمتي</h1>
+
+          <div class="flex items-center gap-3 text-amber-200/60 my-4">
+            <span class="w-12 h-px bg-gradient-to-l from-amber-200/60 to-transparent"></span>
+            <span class="text-amber-200 text-sm">✦</span>
+            <span class="w-12 h-px bg-gradient-to-r from-amber-200/60 to-transparent"></span>
+          </div>
+
+          <p class="font-amiri text-xl sm:text-2xl text-amber-100/85 leading-relaxed mb-10">
+            في حاجة مستنياكي بين النجوم
+          </p>
+
+          <button id="celebrate-again-btn" class="btn-gold px-6 py-3 rounded-full text-sm sm:text-base font-medium flex items-center gap-2 cursor-pointer">
+            <span>احتفلي تاني ✨</span>
+          </button>
+        </div>
+
+        <a href="#counter-section" aria-label="انزلي لتحت" class="absolute bottom-20 sm:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-amber-200/65 hover:text-amber-200 transition-colors">
+          <span class="text-xs tracking-wide">انزلي لتحت</span>
+          <svg class="w-5 h-5 animate-float-down" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </a>
+      </section>
+
+      <!-- 2. ORBITAL LIVE COUNTER -->
+      <section id="counter-section" class="reveal-section max-w-2xl mx-auto px-5 py-16 sm:py-24 text-center in-view">
+        <h2 class="font-ruqaa text-3xl sm:text-4xl font-bold gold-text mb-3">بدايتنا</h2>
+        <div id="start-label-display" class="inline-block px-4 py-1.5 rounded-full liquid-glass-pill text-amber-200/85 text-xs sm:text-sm tracking-wide mb-10">مع بعض من 22-11-2023</div>
+
+        <div class="relative w-[300px] h-[300px] sm:w-[350px] sm:h-[350px] mx-auto flex items-center justify-center my-4">
+          <div class="absolute inset-0 rounded-full border border-amber-200/15"></div>
+          <div class="absolute inset-5 sm:inset-6 rounded-full border border-amber-300/35 shadow-[0_0_26px_rgba(212,175,55,0.14)] orbit-medium">
+            <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-amber-100 shadow-[0_0_16px_4px_rgba(243,213,141,0.95)]"></div>
+          </div>
+
+          <div class="relative z-10 w-40 h-40 sm:w-44 sm:h-44 rounded-full liquid-glass flex flex-col items-center justify-center border border-amber-200/40 shadow-[0_0_46px_rgba(212,175,55,0.2)]">
+            <span id="rel-total-days" class="font-cinzel text-4xl sm:text-5xl font-semibold gold-text leading-none">1134</span>
+            <span class="text-xs sm:text-sm text-amber-100/80 mt-2">يوم</span>
+          </div>
+
+          <div class="absolute top-6 right-1 sm:top-8 sm:right-2 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full liquid-glass flex flex-col items-center justify-center border border-amber-200/35">
+            <span id="rel-hours" class="font-cinzel text-lg sm:text-xl font-semibold text-amber-100">18</span>
+            <span class="text-[11px] text-amber-200/75">ساعة</span>
+          </div>
+          <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full liquid-glass flex flex-col items-center justify-center border border-amber-200/35">
+            <span id="rel-mins" class="font-cinzel text-lg sm:text-xl font-semibold text-amber-100">06</span>
+            <span class="text-[11px] text-amber-200/75">دقيقة</span>
+          </div>
+          <div class="absolute top-6 left-1 sm:top-8 sm:left-2 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full liquid-glass flex flex-col items-center justify-center border border-amber-200/35">
+            <span id="rel-secs" class="font-cinzel text-lg sm:text-xl font-semibold text-amber-100">04</span>
+            <span class="text-[11px] text-amber-200/75">ثانية</span>
+          </div>
+        </div>
+
+        <div class="mt-10 inline-flex items-center gap-2 px-6 py-3 rounded-full liquid-glass text-amber-100/92 text-sm sm:text-base">
+          <span class="text-amber-300">✦</span>
+          <span id="rel-breakdown">3 سنوات و شهر و 8 أيام</span>
+          <span class="text-amber-300">✦</span>
+        </div>
+      </section>
+
+      <!-- 3. WAX-SEALED PERSONAL LETTER -->
+      <section id="letter-section" class="reveal-section max-w-2xl mx-auto px-5 py-16 sm:py-24 in-view">
+        <div class="text-center mb-10">
+          <h2 id="letter-title-display" class="font-ruqaa text-3xl sm:text-4xl font-bold gold-text mb-2">رسالتي ليكي</h2>
+          <p class="text-amber-100/65 text-sm">كلام من قلبي ليكي في بداية السنة الجديدة</p>
+        </div>
+
+        <div class="liquid-glass rounded-[2.2rem] p-7 sm:p-11 relative overflow-hidden">
+          <div id="letter-sealed" class="py-10 sm:py-14 flex flex-col items-center justify-center text-center transition-all duration-500">
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-24 border-b border-amber-200/15 bg-gradient-to-b from-amber-200/5 to-transparent"></div>
+
+            <button id="wax-seal-btn" class="wax-seal mb-6" aria-label="دوسي على الختم عشان تفتحي الرسالة">
+              <svg class="w-10 h-10 text-[#422706] drop-shadow-[0_1px_1px_rgba(255,245,210,0.75)]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+              </svg>
+            </button>
+
+            <p class="font-amiri text-xl text-amber-100/90 mb-1">رسالة مختومة مخصوص عشانك</p>
+            <p class="text-xs sm:text-sm text-amber-200/65">دوسي على الختم عشان تفتحي الرسالة</p>
+          </div>
+
+          <div id="letter-content" class="hidden">
+            <div id="letter-body-container" class="font-amiri text-xl sm:text-[1.42rem] leading-[2.15] text-amber-50/92 space-y-5 text-right"><p class="letter-para font-bold text-amber-200 text-2xl">يا نور عيني،</p><p class="letter-para">وأنا داخل سنة جديدة وانتي في حياتي، أول حاجة بتيجي على بالي هي الحمد لله على وجودك. من يوم 22 نوفمبر 2023 والدنيا في عيني اتغيرت. بقيتي راحتي، وونسي، والضحكة اللي بتهون عليا أي تعب مهما كان اليوم تقيل.</p><p class="letter-para">أنا ممتن لكل لحظة عشناها سوا. لكل مرة سمعتيني فيها، ولكل كلمة طمنتيني بيها، وحتى لسكوتنا واحنا مع بعض. وجودك جنبي بيديني أمان ماعرفتوش غير معاكي، وحبي ليكي بيكبر كل يوم عن اللي قبله. انتي حبيبتي وصاحبتي وأقرب حد لقلبي، وأحلى نعمة في عمري.</p><p class="letter-para">في السنة الجديدة دي، نفسي في حاجة واحدة بس وبدعي ربنا بيها من قلبي كل يوم. ربنا يعجل بجوازنا ويجمعنا في بيت واحد على خير، ويجعل أيامنا كلها ستر ورضا وفرحة. ربنا يخليكي ليا يا عمري، وما يحرمنيش منك ولا من ضحكتك أبداً.</p><p class="letter-para">كل سنة وانتي معايا وجنبي يا حبيبتي.</p></div>
+
+            <div class="letter-para mt-10 pt-6 border-t border-amber-200/15 flex flex-col items-end">
+              <span id="letter-signature-display" class="font-ruqaa text-3xl font-bold gold-text px-2">محمد</span>
+              <svg class="w-28 h-4 text-amber-300/70 mt-1" viewBox="0 0 120 16" fill="none">
+                <path d="M5 10 Q 60 2, 115 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
+                <circle cx="60" cy="6" r="2" fill="currentColor"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 10-STAR HEART CONSTELLATION GAME -->
+      <section id="constellation-section" class="reveal-section max-w-2xl mx-auto px-5 py-16 sm:py-24 text-center in-view">
+        <h2 class="font-ruqaa text-3xl sm:text-4xl font-bold gold-text mb-2">تعرفي إيه؟</h2>
+        <div class="flex items-center justify-center gap-3 text-sm text-amber-100/75 mb-6">
+          <span id="constellation-instruction">المسي النجمة اللي بتنور</span>
+          <span id="constellation-counter" class="px-2.5 py-0.5 rounded-full liquid-glass-pill text-amber-200 text-xs font-cinzel">0 / 10</span>
+        </div>
+
+        <div id="constellation-svg-wrap" class="relative w-full max-w-[380px] aspect-square mx-auto flex items-center justify-center">
+          <div class="pointer-events-none absolute inset-12 rounded-full bg-[radial-gradient(circle,rgba(243,213,141,0.22)_0%,rgba(232,168,152,0.08)_48%,transparent_72%)] blur-xl"></div>
+
+          <svg id="constellation-svg" viewBox="0 0 360 340" class="w-full h-full relative z-10 overflow-visible select-none">
+            <defs>
+              <linearGradient id="roseGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3d58d"></stop>
+                <stop offset="50%" stop-color="#e8a898"></stop>
+                <stop offset="100%" stop-color="#d4af37"></stop>
+              </linearGradient>
+              <filter id="starGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3.5" result="blur"></feGaussianBlur>
+                <feMerge>
+                  <feMergeNode in="blur"></feMergeNode>
+                  <feMergeNode in="SourceGraphic"></feMergeNode>
+                </feMerge>
+              </filter>
+            </defs>
+            <g id="constellation-lines"></g>
+            <g id="constellation-stars"></g>
+          </svg>
+        </div>
+
+        <div class="mt-4 liquid-glass rounded-2xl px-6 py-5 min-h-[94px] flex items-center justify-center">
+          <p id="constellation-quote" class="font-amiri text-xl sm:text-2xl text-amber-100/92 leading-relaxed transition-all duration-300">
+            المسي أول نجمة منوّرة عشان نبدأ نرسم القلب ✨
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. LUCKY STAR -->
+      <section id="lucky-star-section" class="reveal-section max-w-xl mx-auto px-5 py-12 sm:py-16 text-center in-view">
+        <div class="liquid-glass rounded-[2.2rem] p-7 sm:p-9">
+          <h2 class="font-ruqaa text-3xl font-bold gold-text mb-1.5">نجمة الحظ</h2>
+          <p class="text-amber-100/70 text-xs sm:text-sm mb-7">دوسي على نجمة الحظ</p>
+
+          <button id="lucky-star-btn" aria-label="دوسي على نجمة الحظ" class="w-20 h-20 mx-auto mb-6 rounded-full liquid-glass-pill border border-amber-200/45 flex items-center justify-center cursor-pointer hover:border-amber-200/85 hover:shadow-[0_0_38px_rgba(243,213,141,0.42)] transition-all duration-300">
+            <svg id="lucky-star-svg" class="w-10 h-10 text-amber-200 lucky-star-idle transition-transform duration-500 drop-shadow-[0_0_12px_rgba(243,213,141,0.85)]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6L12 1.5Z"></path>
+            </svg>
+          </button>
+
+          <div class="min-h-[70px] flex items-center justify-center px-2">
+            <p id="lucky-star-text" class="font-amiri text-xl sm:text-2xl text-amber-50/92 leading-relaxed transition-opacity duration-300">
+              دوسي على النجمة عشان تطلعلك رسالة ✨
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 2027 SKY WISH -->
+      <section id="wish-section" class="reveal-section max-w-xl mx-auto px-5 py-12 sm:py-16 text-center in-view">
+        <div class="liquid-glass rounded-[2.2rem] p-7 sm:p-9">
+          <h2 class="font-ruqaa text-3xl font-bold gold-text mb-1.5">أمنيتك لـ 2027</h2>
+          <p class="text-amber-100/70 text-xs sm:text-sm mb-6">اكتبي أمنيتك لسنة 2027 وابعتيها بين النجوم</p>
+
+          <form id="wish-form" class="flex flex-col sm:flex-row gap-3">
+            <input id="wish-input" type="text" maxlength="120" placeholder="اكتبي أمنيتك هنا..." class="flex-1 px-4 py-3.5 rounded-xl bg-black/45 border border-amber-200/25 text-amber-50 placeholder-amber-100/40 text-sm focus:outline-none focus:border-amber-200/65 transition-colors">
+            <button type="submit" class="btn-gold px-6 py-3.5 rounded-xl text-sm font-medium whitespace-nowrap cursor-pointer">
+              ابعتيها للسماء ✨
+            </button>
+          </form>
+
+          <p id="wish-confirmation" class="text-xs sm:text-sm text-amber-200/92 mt-4 min-h-[20px] transition-opacity duration-300 opacity-0"></p>
+          <div id="wish-pills" class="mt-4 flex flex-wrap items-center justify-center gap-2"></div>
+        </div>
+      </section>
+
+      <!-- 7. MOON VINYL AUDIO PLAYER -->
+      <section id="music-section" class="reveal-section max-w-xl mx-auto px-5 py-16 sm:py-24 text-center in-view">
+        <h2 class="font-ruqaa text-3xl sm:text-4xl font-bold gold-text mb-8">أغنية ليكي</h2>
+
+        <div class="liquid-glass rounded-[2.2rem] p-7 sm:p-10 flex flex-col items-center">
+          <div class="relative w-[274px] h-[274px] sm:w-[304px] sm:h-[304px] flex items-center justify-center mb-6">
+            <canvas id="visualizer-canvas" class="absolute inset-0 w-full h-full pointer-events-none" width="380" height="380"></canvas>
+
+            <svg class="absolute inset-4 w-[calc(100%-32px)] h-[calc(100%-32px)] -rotate-90 pointer-events-none" viewBox="0 0 240 240">
+              <circle cx="120" cy="120" r="112" fill="none" stroke="rgba(243,213,141,0.18)" stroke-width="2"></circle>
+              <circle id="music-progress-ring" cx="120" cy="120" r="112" fill="none" stroke="#f3d58d" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="703.7" stroke-dashoffset="703.7" style="stroke-dashoffset: 703.717;"></circle>
+            </svg>
+            <div id="music-orbit-bead-wrap" class="absolute inset-4 pointer-events-none" style="transform: rotate(0deg);">
+              <span class="absolute -top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-amber-100 shadow-[0_0_12px_#f3d58d]"></span>
+            </div>
+
+            <div id="moon-vinyl" class="vinyl-spin relative w-[186px] h-[186px] sm:w-[208px] sm:h-[208px] rounded-full p-4 flex items-center justify-center shadow-[0_0_46px_rgba(212,175,55,0.24)]" style="background: repeating-radial-gradient(circle at center, #141219 0px, #141219 2px, #211c26 3px, #111015 4px); border: 2px solid rgba(243,213,141,0.55);">
+              <div class="absolute inset-2 rounded-full border border-amber-300/35 pointer-events-none"></div>
+              <svg viewBox="0 0 200 200" class="w-full h-full rounded-full drop-shadow-[0_0_20px_rgba(243,213,141,0.48)]">
+                <defs>
+                  <radialGradient id="moonSurface" cx="38%" cy="34%" r="68%">
+                    <stop offset="0%" stop-color="#fffdf6"></stop>
+                    <stop offset="40%" stop-color="#efe6d1"></stop>
+                    <stop offset="78%" stop-color="#c9bea6"></stop>
+                    <stop offset="100%" stop-color="#8b8270"></stop>
+                  </radialGradient>
+                  <radialGradient id="craterGrad" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="rgba(105,96,82,0.38)"></stop>
+                    <stop offset="100%" stop-color="rgba(140,130,112,0.12)"></stop>
+                  </radialGradient>
+                </defs>
+                <circle cx="100" cy="100" r="98" fill="url(#moonSurface)"></circle>
+                <ellipse cx="72" cy="74" rx="28" ry="22" fill="rgba(110,102,88,0.22)" transform="rotate(-18 72 74)"></ellipse>
+                <ellipse cx="122" cy="86" rx="30" ry="24" fill="rgba(115,107,92,0.2)" transform="rotate(15 122 86)"></ellipse>
+                <ellipse cx="88" cy="128" rx="24" ry="18" fill="rgba(105,96,84,0.18)" transform="rotate(10 88 128)"></ellipse>
+                <circle cx="62" cy="65" r="11" fill="url(#craterGrad)"></circle>
+                <circle cx="132" cy="68" r="14" fill="url(#craterGrad)"></circle>
+                <circle cx="116" cy="134" r="16" fill="url(#craterGrad)"></circle>
+                <circle cx="58" cy="118" r="9" fill="url(#craterGrad)"></circle>
+                <circle cx="96" cy="96" r="7" fill="url(#craterGrad)"></circle>
+                <circle cx="144" cy="114" r="8" fill="url(#craterGrad)"></circle>
+                <circle cx="84" cy="154" r="6" fill="url(#craterGrad)"></circle>
+                <circle cx="105" cy="48" r="6" fill="url(#craterGrad)"></circle>
+              </svg>
+            </div>
+          </div>
+
+          <h3 id="song-title-display" class="font-amiri text-3xl font-bold text-amber-100 mb-1">بيت كبير</h3>
+          <p id="song-artist-display" class="text-sm text-amber-200/80 mb-1">تامر عاشور</p>
+          <p id="song-caption-display" class="text-xs text-amber-100/55 mb-6">شغّليها وخلي القمر يلف عشانك</p>
+
+          <div class="w-full max-w-xs mb-6" dir="ltr">
+            <input id="music-seek" type="range" min="0" max="100" value="0" step="0.1" class="gold-slider" aria-label="شريط التقدم">
+            <div class="flex justify-between text-[11px] font-cinzel text-amber-200/70 mt-1.5">
+              <span id="music-current-time">0:00</span>
+              <span id="music-duration">4:32</span>
+            </div>
+          </div>
+
+          <button id="music-play-btn" aria-label="تشغيل أو إيقاف الأغنية" class="w-16 h-16 rounded-full btn-gold flex items-center justify-center cursor-pointer">
+            <svg id="play-icon" class="w-7 h-7 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5.14v14l11-7-11-7z"></path>
+            </svg>
+            <svg id="pause-icon" class="w-7 h-7 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"></path>
+            </svg>
+          </button>
+
+          <p id="song-status-note" class="hidden text-[11px] text-amber-200/70 mt-4 leading-relaxed max-w-xs"></p>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="py-12 pb-28 sm:pb-24 px-5 text-center border-t border-amber-200/10">
+        <p id="footer-signature-display" class="font-amiri text-lg sm:text-xl text-amber-100/75">معمول بكل حب عشانك • محمد • 2027</p>
+      </footer>
+    </main>
+  <script src="./script.js"></script>
+</body>
+</html>
